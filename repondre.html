@@ -252,30 +252,14 @@ a{color:#4A6645}a:hover{color:#A23B31}
 
                     <div class="rep-ligne-compteurs">
                       <div class="rep-compteur-champ">
-                        <span id="lbl-adultes" style="font-weight: 500;">Adultes</span>
+                        <span id="lbl-adultes" style="font-weight: 500;">Nombre de personnes</span>
                         <div class="compteur" role="group" aria-labelledby="lbl-adultes">
-                          <button type="button" onClick="{{p.moinsAdultes}}" aria-label="Un adulte de moins"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.2c3.4-.3 6.7-.3 10 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
+                          <button type="button" onClick="{{p.moinsAdultes}}" aria-label="Une personne de moins"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.2c3.4-.3 6.7-.3 10 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
                           <output aria-live="polite">{{p.adultes}}</output>
-                          <button type="button" onClick="{{p.plusAdultes}}" aria-label="Un adulte de plus"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.2c3.4-.3 6.7-.3 10 0M9.1 4c-.3 3.4-.3 6.7 0 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
-                        </div>
-                      </div>
-                      <div class="rep-compteur-champ">
-                        <span id="lbl-enfants" style="font-weight: 500;">Enfants</span>
-                        <div class="compteur" role="group" aria-labelledby="lbl-enfants">
-                          <button type="button" onClick="{{p.moinsEnfants}}" aria-label="Un enfant de moins"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.2c3.4-.3 6.7-.3 10 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
-                          <output aria-live="polite">{{p.enfants}}</output>
-                          <button type="button" onClick="{{p.plusEnfants}}" aria-label="Un enfant de plus"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.2c3.4-.3 6.7-.3 10 0M9.1 4c-.3 3.4-.3 6.7 0 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
+                          <button type="button" onClick="{{p.plusAdultes}}" aria-label="Une personne de plus"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.2c3.4-.3 6.7-.3 10 0M9.1 4c-.3 3.4-.3 6.7 0 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
                         </div>
                       </div>
                     </div>
-
-                    <sc-if value="{{p.aEnfants}}" hint-placeholder-val="{{false}}">
-                      <div class="champ">
-                        <label for="p-ages">Âge des enfants</label>
-                        <input class="saisie" id="p-ages" type="text" placeholder="4 ans et 7 ans" value="{{p.ages}}" onInput="{{p.setAges}}">
-                        <span class="champ__aide">Pour prévoir les menus et l’espace enfants, ouvert à partir de 19 h.</span>
-                      </div>
-                    </sc-if>
                   </div>
                 </sc-if>
 
@@ -328,21 +312,10 @@ a{color:#4A6645}a:hover{color:#A23B31}
                         <label for="{{c.idNom}}">Prénom</label>
                         <input class="saisie" id="{{c.idNom}}" type="text" placeholder="Prénom du convive" value="{{c.nom}}" onInput="{{c.setNom}}">
                       </div>
-                      <fieldset class="champ">
-                        <legend style="margin-bottom: 10px;">Régime alimentaire</legend>
-                        <div class="choix">
-                          <sc-for list="{{c.regimes}}" as="g" hint-placeholder-count="6">
-                            <button class="puce" type="button" aria-pressed="{{g.presse}}" onClick="{{g.basculer}}">{{g.label}}</button>
-                          </sc-for>
-                        </div>
-                      </fieldset>
                       <div class="champ">
                         <label for="{{c.idAllergies}}">Allergies ou intolérances</label>
                         <input class="saisie" id="{{c.idAllergies}}" type="text" placeholder="Fruits à coque, crustacés…" value="{{c.allergies}}" onInput="{{c.setAllergies}}">
                         <span class="champ__aide">Précisez la sévérité si besoin : le traiteur adaptera aussi la cuisine.</span>
-                      </div>
-                      <div class="choix">
-                        <button class="puce" type="button" aria-pressed="{{c.enfantPresse}}" onClick="{{c.basculerEnfant}}">Menu enfant</button>
                       </div>
                     </div>
                   </sc-for>
@@ -609,7 +582,7 @@ class Component extends DCLogic {
       convives: convives,
       errNom: R.tente && nomsManquants,
       envoye: R.envoye, pasEnvoye: !R.envoye,
-      merciTexte: R.convives.length + (R.convives.length > 1 ? ' fiches transmises' : ' fiche transmise') + (nbAllergies ? ', dont ' + nbAllergies + ' avec un régime ou une allergie. Le traiteur vous préparera une assiette sur mesure.' : '. Tout le monde mangera de tout, le traiteur sera ravi.'),
+      merciTexte: R.convives.length + (R.convives.length > 1 ? ' fiches transmises' : ' fiche transmise') + (nbAllergies ? ', dont ' + nbAllergies + ' avec une allergie. Le traiteur vous préparera une assiette sur mesure.' : '. Tout le monde mangera de tout, le traiteur sera ravi.'),
       ajouter: function () { var liste = R.convives.concat([{ nom: '', regimes: {}, allergies: '', enfant: false }]); self.maj('r', { convives: liste }); },
       envoyer: function (ev) {
         stop(ev);
@@ -622,9 +595,8 @@ class Component extends DCLogic {
 
     var presDefs = [['oui', 'Oui, dès vendredi'], ['non', 'Non, samedi seulement'], ['peut', 'Pas encore sûr']];
     var optDefs = [
-      ['cidrerie', 'Une soirée en cidrerie à Sare', 'Txotx au tonneau, omelette à la morue et côte de bœuf, à dix minutes du domaine.'],
+      ['venta', 'Des tapas dans une venta', 'Une soirée simple autour de tapas, dans une venta près de Sare.'],
       ['plage', 'Un apéritif sur la plage de Guéthary', 'Au coucher du soleil, les pieds dans le sable, vers 20 h.'],
-      ['fronton', 'Pique-nique et pelote au fronton', 'Une partie amicale sur la place du village, puis un pique-nique basque.'],
       ['repos', 'Rien de prévu, je me repose', 'C’est noté aussi : il faut garder des forces pour samedi.']
     ];
     var v = {
