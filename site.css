@@ -248,7 +248,7 @@ html.calme .fremit { filter: none; }
 .heros__esperluette {
   display: block; font-size: .62em; color: var(--rouge); margin: .06em 0 .02em .9em; line-height: .9;
 }
-.heros__texte { margin-top: 28px; max-width: 30ch; font-size: var(--t-l); line-height: 1.45; color: var(--encre-douce); }
+.heros__texte { margin-top: 28px; max-width: 36ch; font-size: var(--t-l); line-height: 1.45; color: var(--encre-douce); }
 .heros__texte strong { color: var(--encre); font-weight: 500; }
 .heros__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
