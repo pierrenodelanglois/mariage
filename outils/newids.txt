@@ -54,3 +54,5 @@ assets/obsolete/lavis-sauge.webp e54dcf5c42067f91c3a9e3158b656318
 assets/vignettes/alliances.webp 957b4b91ca360273144decb01c8b14bf
 assets/vignettes/enveloppe.webp 508d6d02e6c5ca1493e71722a48da9de
 assets/vignettes/txakoli.webp 76b5bbef7dc203ab7a35e0143f49cd95
+assets/venue-peinture-papier-2.webp b1caf97db8566d5413440906c3dfbcec
+assets/venue-esquisse-2.webp 4abb7a0e9981db99c35df66e033ff8e6
