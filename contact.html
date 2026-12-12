@@ -221,7 +221,7 @@ a{color:#4A6645}a:hover{color:#A23B31}
                 <p class="ct-role">Témoin de Marine, avec Julie, Agathe et Climène</p>
               </div>
               <div class="ct-liens">
-                <a class="ct-lien" href="tel:+33600000040"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4.5c1-.9 2.2-.6 2.7.5l1.2 2.7c.3.7.1 1.3-.5 1.8l-.9.7c1 2.2 2.6 3.8 4.8 4.9l.8-.9c.5-.6 1.2-.8 1.8-.5l2.7 1.2c1.1.5 1.4 1.7.5 2.7-1 1.1-2.4 1.6-3.8 1.3C9.9 18.6 5.4 14.1 4.3 8.3c-.2-1.4.2-2.8 1.2-3.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>06 00 00 00 40</a>
+                <a class="ct-lien" href="tel:+33688649928"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4.5c1-.9 2.2-.6 2.7.5l1.2 2.7c.3.7.1 1.3-.5 1.8l-.9.7c1 2.2 2.6 3.8 4.8 4.9l.8-.9c.5-.6 1.2-.8 1.8-.5l2.7 1.2c1.1.5 1.4 1.7.5 2.7-1 1.1-2.4 1.6-3.8 1.3C9.9 18.6 5.4 14.1 4.3 8.3c-.2-1.4.2-2.8 1.2-3.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>06 88 64 99 28</a>
               </div>
             </div>
           </li>
@@ -233,7 +233,7 @@ a{color:#4A6645}a:hover{color:#A23B31}
                 <p class="ct-role">Témoin de Pierre, avec Rodolphe, Constantin et François-Xavier</p>
               </div>
               <div class="ct-liens">
-                <a class="ct-lien" href="tel:+33600000050"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4.5c1-.9 2.2-.6 2.7.5l1.2 2.7c.3.7.1 1.3-.5 1.8l-.9.7c1 2.2 2.6 3.8 4.8 4.9l.8-.9c.5-.6 1.2-.8 1.8-.5l2.7 1.2c1.1.5 1.4 1.7.5 2.7-1 1.1-2.4 1.6-3.8 1.3C9.9 18.6 5.4 14.1 4.3 8.3c-.2-1.4.2-2.8 1.2-3.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>06 00 00 00 50</a>
+                <a class="ct-lien" href="tel:+33615473963"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4.5c1-.9 2.2-.6 2.7.5l1.2 2.7c.3.7.1 1.3-.5 1.8l-.9.7c1 2.2 2.6 3.8 4.8 4.9l.8-.9c.5-.6 1.2-.8 1.8-.5l2.7 1.2c1.1.5 1.4 1.7.5 2.7-1 1.1-2.4 1.6-3.8 1.3C9.9 18.6 5.4 14.1 4.3 8.3c-.2-1.4.2-2.8 1.2-3.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>06 15 47 39 63</a>
               </div>
             </div>
           </li>
@@ -244,71 +244,6 @@ a{color:#4A6645}a:hover{color:#A23B31}
     </div>
   </section>
 
-  <section class="section" aria-labelledby="titre-ecrire">
-    <div class="lavis lavis--sable" style="left: -10%; bottom: -6%; width: 54%; height: 70%; opacity: 0.45;"></div>
-    <div class="wrap ct-grille-form">
-      <div class="ct-ecrire">
-        <img class="ct-ecrire__vignette" src="assets/vignettes/enveloppe.webp" alt="" width="472" height="376" loading="lazy">
-        <div>
-          <h2 id="titre-ecrire" class="section__titre">Nous écrire</h2>
-          <p class="section__intro">Un mot suffit. Nous vous répondons sous 48 heures.</p>
-        </div>
-      </div>
-
-      <div aria-live="polite">
-        <sc-if value="{{envoye}}" hint-placeholder-val="{{false}}">
-          <div class="ct-merci" id="ct-merci" tabindex="-1">
-            <svg class="ct-merci__coche" viewBox="0 0 64 64" aria-hidden="true"><path d="M9 33c1.5-.4 3 .6 4.4 1.9 4 3.6 7.4 7.4 10.8 11.7C32.6 32 43 19.5 56 9.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 55c-9-1-19-7-22-18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.5"></path></svg>
-            <h3 class="ct-merci__titre">Message envoyé.</h3>
-            <p>Nous vous répondrons sous 48 heures.</p>
-            <button class="bouton bouton--trait" type="button" onClick="{{recommencer}}">Écrire un autre message</button>
-          </div>
-        </sc-if>
-
-        <sc-if value="{{enSaisie}}" hint-placeholder-val="{{true}}">
-          <form class="ct-form" novalidate onSubmit="{{envoyer}}" aria-label="Formulaire de contact">
-            <div class="ct-duo-champs">
-              <div class="champ">
-                <label for="ct-nom">Nom</label>
-                <input class="saisie" id="ct-nom" name="nom" type="text" autocomplete="name" required aria-required="true" aria-invalid="{{invNom}}" aria-describedby="{{descNom}}" value="{{nom}}" onInput="{{surNom}}">
-                <sc-if value="{{erreurNom}}" hint-placeholder-val="{{false}}">
-                  <p class="ct-erreur" id="ct-err-nom">{{texteNom}}</p>
-                </sc-if>
-              </div>
-              <div class="champ">
-                <label for="ct-email">E-mail</label>
-                <input class="saisie" id="ct-email" name="email" type="email" autocomplete="email" required aria-required="true" aria-invalid="{{invEmail}}" aria-describedby="{{descEmail}}" value="{{email}}" onInput="{{surEmail}}">
-                <sc-if value="{{erreurEmail}}" hint-placeholder-val="{{false}}">
-                  <p class="ct-erreur" id="ct-err-email">{{texteEmail}}</p>
-                </sc-if>
-              </div>
-            </div>
-
-            <fieldset class="champ">
-              <legend>Sujet</legend>
-              <div class="choix">
-                <sc-for list="{{sujets}}" as="sujet" hint-placeholder-count="4">
-                  <button class="puce" type="button" aria-pressed="{{sujet.pressed}}" onClick="{{sujet.pick}}">{{sujet.label}}</button>
-                </sc-for>
-              </div>
-            </fieldset>
-
-            <div class="champ">
-              <label for="ct-message">Message</label>
-              <textarea class="saisie" id="ct-message" name="message" rows="6" required aria-required="true" aria-invalid="{{invMessage}}" aria-describedby="{{descMessage}}" value="{{message}}" onInput="{{surMessage}}"></textarea>
-              <sc-if value="{{erreurMessage}}" hint-placeholder-val="{{false}}">
-                <p class="ct-erreur" id="ct-err-message">{{texteMessage}}</p>
-              </sc-if>
-            </div>
-
-            <div class="ct-envoi">
-              <button class="bouton bouton--plein" type="submit" onClick="{{envoyer}}">Envoyer le message</button>
-            </div>
-          </form>
-        </sc-if>
-      </div>
-    </div>
-  </section>
 
   <section class="section" aria-labelledby="titre-faq">
     <div class="wrap">

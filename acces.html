@@ -41,7 +41,7 @@ a{color:#4A6645}a:hover{color:#A23B31}
 .acces-boutons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 
 /* La carte */
-.acces-carte { position: relative; margin: 0; }
+.acces-carte { position: relative; margin: 0 auto; max-width: 860px; }
 .acces-carte__cadre { overflow-x: auto; border: 1px solid var(--filet); border-radius: 4px; background: rgba(255, 253, 249, 0.62); -webkit-overflow-scrolling: touch; }
 .acces-carte svg { display: block; width: 100%; height: auto; }
 .acces-carte figcaption { margin-top: 14px; max-width: 62ch; font-style: italic; color: var(--encre-douce); }
@@ -75,10 +75,6 @@ a{color:#4A6645}a:hover{color:#A23B31}
 .acces-reponse { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 52px; }
 .acces-reponse p { font-size: var(--t-l); max-width: 30ch; line-height: 1.35; }
 
-@media (max-width: 900px) {
-  .acces-carte svg { min-width: 820px; }
-  .acces-glisse { display: block; }
-}
 @media (max-width: 860px) {
   .acces-navettes { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .acces-navettes__img { width: 150px; }
@@ -242,7 +238,7 @@ a{color:#4A6645}a:hover{color:#A23B31}
     <div class="wrap">
       <h2 id="titre-carte" class="sr">La route entre l’église et le domaine</h2>
       <figure class="acces-carte">
-        <div class="acces-carte__cadre" tabindex="0" role="region" aria-label="Carte schématique de l’itinéraire, défilement horizontal sur petit écran">
+        <div class="acces-carte__cadre" tabindex="0" role="region" aria-label="Carte schématique de l’itinéraire">
           <svg viewBox="0 0 1000 600" role="img" aria-labelledby="acces-carte-titre acces-carte-desc">
             <title id="acces-carte-titre">Carte schématique de l’itinéraire</title>
             <desc id="acces-carte-desc">De l’église de Guéthary, sur la côte atlantique, la route passe par Saint-Jean-de-Luz et Ascain avant d’atteindre Sare et le domaine, au pied de la Rhune. Biarritz est au nord, Hendaye et la frontière espagnole au sud.</desc>
@@ -350,7 +346,6 @@ a{color:#4A6645}a:hover{color:#A23B31}
             <text x="842" y="450" font-family="Alegreya Sans, sans-serif" font-style="italic" font-size="16" fill="#4B5A51">la réception, dès 17 h 15</text>
           </svg>
         </div>
-        <p class="acces-glisse">Faites glisser la carte pour suivre toute la route.</p>
       </figure>
     </div>
   </section>
@@ -382,12 +377,6 @@ a{color:#4A6645}a:hover{color:#A23B31}
               <td class="acces-num">19 km</td>
               <td class="acces-num">27 min</td>
               <td>TGV direct depuis Paris en 4 h 30 environ.</td>
-            </tr>
-            <tr>
-              <th scope="row"><span class="acces-ligne"><img src="assets/vignettes/train.webp" alt="" width="64" height="62" loading="lazy"><span>Gare d’Hendaye</span></span></th>
-              <td class="acces-num">28 km</td>
-              <td class="acces-num">36 min</td>
-              <td>Correspondances vers l’Espagne.</td>
             </tr>
             <tr>
               <th scope="row"><span class="acces-ligne"><img src="assets/vignettes/voiture.webp" alt="" width="64" height="47" loading="lazy"><span>Église de Guéthary</span></span></th>
