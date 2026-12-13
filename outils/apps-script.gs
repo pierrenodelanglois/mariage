@@ -2,6 +2,8 @@
 // À coller dans le Google Sheet « Réponses des invités » : Extensions > Apps Script.
 
 const REPONDRE_A = 'marine.pierrenl@gmail.com';
+// Qui reçoit un e-mail à chaque nouvelle réponse (plusieurs adresses : séparez-les par des virgules).
+const NOTIFIER = 'marine.pierrenl@gmail.com';
 
 function doPost(e) {
   const verrou = LockService.getScriptLock();
@@ -25,6 +27,7 @@ function doPost(e) {
         return [maintenant, texte(d.nom), email, texte(c.nom), texte(c.allergies)];
       });
       remplacer(classeur.getSheetByName('Repas'), email, lignes);
+      notifier(classeur, d, email);
     } else if (d.type === 'vendredi') {
       const libelles = { oui: 'Oui, dès vendredi', non: 'Non, samedi seulement', peut: 'Pas encore sûr' };
       const choix = d.choix || {};
@@ -74,6 +77,44 @@ function envoyerCopie(d, email, vient) {
       + (d.mot ? 'Votre mot : « ' + texte(d.mot) + ' »\n\n' : '')
       + 'Marine et Pierre';
   MailApp.sendEmail({ to: email, subject: 'Votre réponse pour le mariage de Marine et Pierre', body: corps, name: 'Marine et Pierre', replyTo: REPONDRE_A });
+}
+
+// Prévient les mariés. Envoyé avec la partie « repas », qui arrive après la présence pour chaque réponse.
+function notifier(classeur, d, email) {
+  if (!NOTIFIER) return;
+  let presence = null;
+  const feuille = classeur.getSheetByName('Présence');
+  const derniere = feuille.getLastRow();
+  if (email && derniere > 1) {
+    const lignes = feuille.getRange(2, 1, derniere - 1, 9).getValues();
+    for (let i = lignes.length - 1; i >= 0; i--) {
+      if (String(lignes[i][2]).toLowerCase() === email) { presence = lignes[i]; break; }
+    }
+  }
+  const nom = texte(d.nom) || email;
+  const vient = presence ? presence[3] === 'Oui' : (d.convives || []).length > 0;
+  const nb = presence ? presence[7] : (d.convives || []).length;
+  const corps = [];
+  corps.push(nom + ' (' + email + ')');
+  if (vient) {
+    const moments = [];
+    if (presence && presence[4] === 'Oui') moments.push('cérémonie');
+    if (presence && presence[5] === 'Oui') moments.push('vin d’honneur');
+    if (presence && presence[6] === 'Oui') moments.push('dîner et bal');
+    corps.push('Vient : oui, ' + nb + (nb > 1 ? ' personnes' : ' personne') + (moments.length ? ' (' + moments.join(', ') + ')' : ''));
+    corps.push('');
+    corps.push('Convives :');
+    (d.convives || []).forEach(function (c) {
+      corps.push('- ' + texte(c.nom) + (texte(c.allergies) ? ' : allergie ' + texte(c.allergies) : ''));
+    });
+  } else {
+    corps.push('Vient : non');
+  }
+  if (presence && presence[8]) { corps.push(''); corps.push('Son mot : « ' + presence[8] + ' »'); }
+  corps.push('');
+  corps.push('Toutes les réponses : ' + classeur.getUrl());
+  const sujet = 'Nouvelle réponse : ' + nom + (vient ? ' vient (' + nb + ')' : ' ne vient pas');
+  MailApp.sendEmail({ to: NOTIFIER, subject: sujet, body: corps.join('\n'), name: 'Site du mariage' });
 }
 
 // Empêche qu'un texte saisi sur le site soit lu comme une formule.
