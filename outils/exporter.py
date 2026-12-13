@@ -3,6 +3,11 @@
 Usage : python3 -I exporter.py <dossier project/> <newids.txt> <dossier contenant assets/> <morphdom.min.js> <sortie>
 """
 import os, re, shutil, sys
+import hashlib as _h
+def _v(n):
+    return _h.sha1(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), n), 'rb').read()).hexdigest()[:8]
+VERSION_RUNTIME = _v("dc-runtime.js")
+VERSION_ENVOI = _v("envoi.js")
 
 project, newids, base, morphdom, sortie = sys.argv[1:6]
 ici = os.path.dirname(os.path.abspath(__file__))
@@ -46,7 +51,7 @@ for stem, cible in PAGES.items():
         '<!doctype html>\n<html lang="fr">\n<head>' + tete + helmet.group(1)
         + '<link rel="icon" href="assets/monogramme.webp">\n'
         + '</head>\n<body>\n<div id="dc-root"></div>\n<template id="dc-tpl">' + corps + '</template>\n'
-        + '<script src="morphdom.min.js"></script>\n<script src="dc-runtime.js"></script>\n<script src="envoi.js"></script>\n'
+        + '<script src="morphdom.min.js"></script>\n<script src="dc-runtime.js?v=' + VERSION_RUNTIME + '"></script>\n<script src="envoi.js?v=' + VERSION_ENVOI + '"></script>\n'
         + "<script>" + logique + "DC.demarrer(Component);\n</script>\n</body>\n</html>\n"
     )
     open(os.path.join(sortie, cible), "w", encoding="utf-8").write(reecrire(html))
