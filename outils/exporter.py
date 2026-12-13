@@ -46,7 +46,7 @@ for stem, cible in PAGES.items():
         '<!doctype html>\n<html lang="fr">\n<head>' + tete + helmet.group(1)
         + '<link rel="icon" href="assets/monogramme.webp">\n'
         + '</head>\n<body>\n<div id="dc-root"></div>\n<template id="dc-tpl">' + corps + '</template>\n'
-        + '<script src="morphdom.min.js"></script>\n<script src="dc-runtime.js"></script>\n'
+        + '<script src="morphdom.min.js"></script>\n<script src="dc-runtime.js"></script>\n<script src="envoi.js"></script>\n'
         + "<script>" + logique + "DC.demarrer(Component);\n</script>\n</body>\n</html>\n"
     )
     open(os.path.join(sortie, cible), "w", encoding="utf-8").write(reecrire(html))
@@ -60,6 +60,7 @@ for chemin in sorted(utilises | {"assets/monogramme.webp"}):
     shutil.copyfile(os.path.join(base, chemin), dest)
 shutil.copyfile(os.path.join(ici, "dc-runtime.js"), os.path.join(sortie, "dc-runtime.js"))
 shutil.copyfile(morphdom, os.path.join(sortie, "morphdom.min.js"))
+shutil.copyfile(os.path.join(ici, "envoi.js"), os.path.join(sortie, "envoi.js"))
 open(os.path.join(sortie, "robots.txt"), "w").write("User-agent: *\nDisallow: /\n")
 open(os.path.join(sortie, ".nojekyll"), "w").write("")
 print(len(PAGES), "pages,", len(utilises), "images")

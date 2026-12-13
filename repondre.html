@@ -49,6 +49,7 @@ a{color:#4A6645}a:hover{color:#A23B31}
 .rep-grand--oui[aria-pressed="true"] { background: var(--rouge); border-color: var(--rouge); color: #FFF9F4; }
 .rep-erreur { color: var(--rouge-fonce); font-size: .95rem; display: flex; gap: 6px; align-items: center; }
 .rep-erreur svg { width: 16px; height: 16px; flex: none; }
+.rep-envoyer .bouton[aria-disabled="true"] { opacity: .6; cursor: progress; }
 .rep-ligne-compteurs { display: flex; flex-wrap: wrap; gap: 28px; }
 .rep-compteur-champ { display: grid; gap: 8px; }
 .rep-envoyer { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding-top: 8px; border-top: 1px solid var(--filet); padding-top: 26px; }
@@ -269,9 +270,12 @@ a{color:#4A6645}a:hover{color:#A23B31}
                 </div>
 
                 <div class="rep-envoyer">
-                  <button class="bouton bouton--plein" type="submit" onClick="{{p.envoyer}}">Envoyer ma réponse</button>
+                  <button class="bouton bouton--plein" type="submit" onClick="{{p.envoyer}}" aria-disabled="{{p.occupe}}">{{p.libelleBouton}}</button>
                   <p>Vous recevrez une copie par e-mail. Les allergies se renseignent dans l’onglet suivant.</p>
                 </div>
+                <sc-if value="{{p.echec}}" hint-placeholder-val="{{false}}">
+                  <p class="rep-erreur" role="alert"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M8 4.6v4.2M8 11.2v.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>{{p.echecTexte}}</p>
+                </sc-if>
               </form>
             </sc-if>
 
@@ -299,6 +303,24 @@ a{color:#4A6645}a:hover{color:#A23B31}
               <h2>Repas et allergies</h2>
               <p class="rep-feuille__intro">Une fiche par convive, pour que le traiteur prépare une assiette juste pour chacun. Laissez vide si tout vous convient.</p>
               <form class="rep-form" novalidate="novalidate" onSubmit="{{r.envoyer}}">
+                <sc-if value="{{r.demandeIdent}}" hint-placeholder-val="{{false}}">
+                  <div class="rep-duo">
+                    <div class="champ">
+                      <label for="r-id-nom">Votre nom</label>
+                      <input class="saisie" id="r-id-nom" type="text" autocomplete="name" placeholder="Claire Martin" value="{{i.nom}}" onInput="{{i.setNom}}" aria-invalid="{{r.identNomInvalide}}">
+                      <sc-if value="{{r.errIdentNom}}" hint-placeholder-val="{{false}}">
+                        <p class="rep-erreur"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M8 4.6v4.2M8 11.2v.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Indiquez votre nom.</p>
+                      </sc-if>
+                    </div>
+                    <div class="champ">
+                      <label for="r-id-email">E-mail</label>
+                      <input class="saisie" id="r-id-email" type="email" autocomplete="email" placeholder="claire@exemple.fr" value="{{i.email}}" onInput="{{i.setEmail}}" aria-invalid="{{r.identEmailInvalide}}">
+                      <sc-if value="{{r.errIdentEmail}}" hint-placeholder-val="{{false}}">
+                        <p class="rep-erreur"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M8 4.6v4.2M8 11.2v.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Indiquez une adresse e-mail valide.</p>
+                      </sc-if>
+                    </div>
+                  </div>
+                </sc-if>
                 <div>
                   <sc-for list="{{r.convives}}" as="c" hint-placeholder-count="1">
                     <div class="rep-convive">
@@ -328,9 +350,12 @@ a{color:#4A6645}a:hover{color:#A23B31}
                   <p class="rep-erreur"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M8 4.6v4.2M8 11.2v.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Indiquez le prénom de chaque convive.</p>
                 </sc-if>
                 <div class="rep-envoyer">
-                  <button class="bouton bouton--plein" type="submit" onClick="{{r.envoyer}}">Envoyer au traiteur</button>
+                  <button class="bouton bouton--plein" type="submit" onClick="{{r.envoyer}}" aria-disabled="{{r.occupe}}">{{r.libelleBouton}}</button>
                   <p>Ces informations ne servent qu’à préparer le dîner.</p>
                 </div>
+                <sc-if value="{{r.echec}}" hint-placeholder-val="{{false}}">
+                  <p class="rep-erreur" role="alert"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M8 4.6v4.2M8 11.2v.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>{{r.echecTexte}}</p>
+                </sc-if>
               </form>
             </sc-if>
             <sc-if value="{{r.envoye}}" hint-placeholder-val="{{false}}">
@@ -355,6 +380,24 @@ a{color:#4A6645}a:hover{color:#A23B31}
               <h2>Vendredi soir</h2>
               <p class="rep-feuille__intro">Beaucoup d’entre vous arriveront la veille. Nous aimerions organiser un moment simple le vendredi 11 juin : dites-nous ce qui vous tente.</p>
               <form class="rep-form" novalidate="novalidate" onSubmit="{{v.envoyer}}">
+                <sc-if value="{{v.demandeIdent}}" hint-placeholder-val="{{false}}">
+                  <div class="rep-duo">
+                    <div class="champ">
+                      <label for="v-id-nom">Votre nom</label>
+                      <input class="saisie" id="v-id-nom" type="text" autocomplete="name" placeholder="Claire Martin" value="{{i.nom}}" onInput="{{i.setNom}}" aria-invalid="{{v.identNomInvalide}}">
+                      <sc-if value="{{v.errIdentNom}}" hint-placeholder-val="{{false}}">
+                        <p class="rep-erreur"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M8 4.6v4.2M8 11.2v.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Indiquez votre nom.</p>
+                      </sc-if>
+                    </div>
+                    <div class="champ">
+                      <label for="v-id-email">E-mail</label>
+                      <input class="saisie" id="v-id-email" type="email" autocomplete="email" placeholder="claire@exemple.fr" value="{{i.email}}" onInput="{{i.setEmail}}" aria-invalid="{{v.identEmailInvalide}}">
+                      <sc-if value="{{v.errIdentEmail}}" hint-placeholder-val="{{false}}">
+                        <p class="rep-erreur"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M8 4.6v4.2M8 11.2v.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Indiquez une adresse e-mail valide.</p>
+                      </sc-if>
+                    </div>
+                  </div>
+                </sc-if>
                 <fieldset class="champ">
                   <legend style="margin-bottom: 10px;">Serez-vous au Pays basque dès vendredi soir ?</legend>
                   <div class="choix">
@@ -388,9 +431,12 @@ a{color:#4A6645}a:hover{color:#A23B31}
                   <p class="rep-erreur"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M8 4.6v4.2M8 11.2v.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Dites-nous au moins si vous serez là vendredi soir.</p>
                 </sc-if>
                 <div class="rep-envoyer">
-                  <button class="bouton bouton--plein" type="submit" onClick="{{v.envoyer}}">Envoyer mon vote</button>
+                  <button class="bouton bouton--plein" type="submit" onClick="{{v.envoyer}}" aria-disabled="{{v.occupe}}">{{v.libelleBouton}}</button>
                   <p>Nous annoncerons le programme du vendredi fin mars.</p>
                 </div>
+                <sc-if value="{{v.echec}}" hint-placeholder-val="{{false}}">
+                  <p class="rep-erreur" role="alert"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M8 4.6v4.2M8 11.2v.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>{{v.echecTexte}}</p>
+                </sc-if>
               </form>
             </sc-if>
             <sc-if value="{{v.envoye}}" hint-placeholder-val="{{false}}">
@@ -447,6 +493,7 @@ a{color:#4A6645}a:hover{color:#A23B31}
 </template>
 <script src="morphdom.min.js"></script>
 <script src="dc-runtime.js"></script>
+<script src="envoi.js"></script>
 <script>
 class Component extends DCLogic {
   componentDidMount() {
@@ -463,9 +510,36 @@ class Component extends DCLogic {
       p: s.p || { nom: '', email: '', venue: null, moments: { ceremonie: true, vin: true, diner: true }, adultes: 1, enfants: 0, ages: '', navettes: {}, mot: '', tente: false, envoye: false },
       r: s.r || { convives: [{ nom: '', regimes: {}, allergies: '', enfant: false }], tente: false, envoye: false },
       v: s.v || { present: null, choix: {}, nb: 1, tente: false, envoye: false },
+      i: s.i || { nom: '', email: '' },
       menu: !!s.menu,
       calme: !!s.calme
     };
+  }
+
+  // Qui répond : la réponse « présence » de cette visite, sinon celle mémorisée, sinon rien.
+  invite() {
+    var P = this.etat().p;
+    if (P.envoye && P.email.trim()) return { nom: P.nom.trim(), email: P.email.trim() };
+    try {
+      var o = JSON.parse(window.localStorage.getItem('mp-invite') || 'null');
+      if (o && o.email) return o;
+    } catch (x) {}
+    return null;
+  }
+
+  // Envoie au Google Sheet (window.MP_ENVOI, fourni par le site publié) ; « envoyé » seulement après confirmation.
+  expedier(cle, donnees, apres) {
+    var self = this;
+    var envoi = typeof window !== 'undefined' ? window.MP_ENVOI : null;
+    self.maj(cle, { enCours: true, echec: false });
+    var promesse = envoi ? envoi(donnees) : Promise.reject(new Error('apercu'));
+    promesse.then(function () {
+      if (apres) apres();
+      self.maj(cle, { enCours: false, envoye: true });
+      try { document.getElementById('panneau-reponse').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {}
+    }, function () {
+      self.maj(cle, { enCours: false, echec: envoi ? 'reseau' : 'apercu' });
+    });
   }
 
   maj(cle, patch) {
@@ -478,7 +552,24 @@ class Component extends DCLogic {
   renderVals() {
     var self = this;
     var e = this.etat();
-    var P = e.p, R = e.r, V = e.v;
+    var P = e.p, R = e.r, V = e.v, I = e.i;
+    var inv = this.invite();
+    var identOk = !!inv || (I.nom.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(I.email.trim()));
+    var qui = function () { return inv || { nom: I.nom.trim(), email: I.email.trim() }; };
+    var echecTexte = function (x) {
+      return x === 'apercu'
+        ? 'Aperçu : l’envoi ne fonctionne que sur le site publié.'
+        : 'L’envoi n’a pas abouti. Vérifiez votre connexion et réessayez ; si cela persiste, écrivez-nous à marine.pierrenl@gmail.com.';
+    };
+    var champsIdent = function (X) {
+      var errN = X.tente && !inv && !I.nom.trim();
+      var errE = X.tente && !inv && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(I.email.trim());
+      return {
+        demandeIdent: !inv, errIdentNom: errN, errIdentEmail: errE,
+        identNomInvalide: errN ? 'true' : 'false', identEmailInvalide: errE ? 'true' : 'false',
+        occupe: X.enCours ? 'true' : 'false', echec: !!X.echec, echecTexte: echecTexte(X.echec)
+      };
+    };
     var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(P.email.trim());
     var stop = function (ev) { if (ev && ev.preventDefault) ev.preventDefault(); };
     var val = function (ev) { return ev && ev.target ? ev.target.value : ''; };
@@ -543,10 +634,20 @@ class Component extends DCLogic {
           }, 30);
           return;
         }
-        self.maj('p', { tente: true, envoye: true });
-        haut();
+        if (P.enCours) return;
+        self.maj('p', { tente: true });
+        self.expedier('p', {
+          type: 'presence', nom: P.nom.trim(), email: P.email.trim(), venue: P.venue,
+          ceremonie: !!P.moments.ceremonie, vin: !!P.moments.vin, diner: !!P.moments.diner,
+          personnes: P.adultes, mot: P.mot.trim()
+        }, function () {
+          try { window.localStorage.setItem('mp-invite', JSON.stringify({ nom: P.nom.trim(), email: P.email.trim() })); } catch (x) {}
+        });
       },
-      modifier: function () { self.maj('p', { envoye: false }); }
+      modifier: function () { self.maj('p', { envoye: false }); },
+      occupe: P.enCours ? 'true' : 'false',
+      libelleBouton: P.enCours ? 'Envoi en cours…' : 'Envoyer ma réponse',
+      echec: !!P.echec, echecTexte: echecTexte(P.echec)
     };
 
     var regimeDefs = ['Aucun régime', 'Végétarien', 'Végétalien', 'Sans gluten', 'Sans lactose', 'Sans porc'];
@@ -578,7 +679,7 @@ class Component extends DCLogic {
     });
     var nomsManquants = R.convives.some(function (c) { return !c.nom.trim(); });
     var nbAllergies = R.convives.filter(function (c) { return c.allergies.trim() || Object.keys(c.regimes).some(function (k) { return c.regimes[k] && k !== 'Aucun régime'; }); }).length;
-    var r = {
+    var r = Object.assign(champsIdent(R), {
       convives: convives,
       errNom: R.tente && nomsManquants,
       envoye: R.envoye, pasEnvoye: !R.envoye,
@@ -586,12 +687,18 @@ class Component extends DCLogic {
       ajouter: function () { var liste = R.convives.concat([{ nom: '', regimes: {}, allergies: '', enfant: false }]); self.maj('r', { convives: liste }); },
       envoyer: function (ev) {
         stop(ev);
-        if (nomsManquants) { self.maj('r', { tente: true }); return; }
-        self.maj('r', { tente: true, envoye: true });
-        haut();
+        if (R.enCours) return;
+        if (nomsManquants || !identOk) { self.maj('r', { tente: true }); return; }
+        self.maj('r', { tente: true });
+        var q = qui();
+        self.expedier('r', {
+          type: 'repas', nom: q.nom, email: q.email,
+          convives: R.convives.map(function (c) { return { nom: c.nom.trim(), allergies: c.allergies.trim() }; })
+        });
       },
-      modifier: function () { self.maj('r', { envoye: false }); }
-    };
+      modifier: function () { self.maj('r', { envoye: false }); },
+      libelleBouton: R.enCours ? 'Envoi en cours…' : 'Envoyer au traiteur'
+    });
 
     var presDefs = [['oui', 'Oui, dès vendredi'], ['non', 'Non, samedi seulement'], ['peut', 'Pas encore sûr']];
     var optDefs = [
@@ -599,7 +706,7 @@ class Component extends DCLogic {
       ['plage', 'Un apéritif sur la plage de Guéthary', 'Au coucher du soleil, les pieds dans le sable, vers 20 h.'],
       ['repos', 'Rien de prévu, je me repose', 'C’est noté aussi : il faut garder des forces pour samedi.']
     ];
-    var v = {
+    var v = Object.assign(champsIdent(V), {
       nb: String(V.nb),
       err: V.tente && !V.present,
       envoye: V.envoye, pasEnvoye: !V.envoye,
@@ -614,12 +721,15 @@ class Component extends DCLogic {
       moins: function () { self.maj('v', { nb: Math.max(1, V.nb - 1) }); },
       envoyer: function (ev) {
         stop(ev);
-        if (!V.present) { self.maj('v', { tente: true }); return; }
-        self.maj('v', { tente: true, envoye: true });
-        haut();
+        if (V.enCours) return;
+        if (!V.present || !identOk) { self.maj('v', { tente: true }); return; }
+        self.maj('v', { tente: true });
+        var q = qui();
+        self.expedier('v', { type: 'vendredi', nom: q.nom, email: q.email, present: V.present, choix: V.choix, nb: V.nb });
       },
-      modifier: function () { self.maj('v', { envoye: false }); }
-    };
+      modifier: function () { self.maj('v', { envoye: false }); },
+      libelleBouton: V.enCours ? 'Envoi en cours…' : 'Envoyer mon vote'
+    });
 
     return {
       onglets: onglets,
@@ -630,6 +740,11 @@ class Component extends DCLogic {
       allerRepas: function () { self.setState({ onglet: 'repas' }); haut(); },
       allerVendredi: function () { self.setState({ onglet: 'vendredi' }); haut(); },
       p: p, r: r, v: v,
+      i: {
+        nom: I.nom, email: I.email,
+        setNom: function (ev) { self.maj('i', { nom: val(ev) }); },
+        setEmail: function (ev) { self.maj('i', { email: val(ev) }); }
+      },
       menu: e.menu,
       menuEtat: e.menu ? 'true' : 'false',
       ouvrir: function () { self.setState({ menu: true }); },
