@@ -8,7 +8,7 @@ projet, assets = sys.argv[1], sys.argv[2]
 IMAGES = {
     'fougere': ('b93af4bd277fd0fe39db378c05cb2688', 'vignettes/fougere-droite.webp'),
     'maison': ('b1caf97db8566d5413440906c3dfbcec', 'venue-peinture-papier-2.webp'),
-    'rhune': ('562caa573f0e1ffae892d0d0b7695f3e', 'illu-rhune.webp'),
+    'fresque': ('9535b7fbd0eb132498cf431794ae8c3d', 'fresque-filigrane-2.webp'),
     'monogramme': ('011744be6704867ef711321ba621fd94', 'monogramme.webp'),
 }
 QR = open(os.path.join(ici, '..', 'qr.svg')).read()
@@ -26,9 +26,7 @@ STYLE = '''
 .couv-date { position: absolute; bottom: 24mm; left: 0; right: 0; margin: 0; text-align: center; font: 400 13pt/1 "Alegreya Sans", sans-serif; letter-spacing: .03em; }
 
 /* dos */
-.dos-rhune { position: absolute; right: 8mm; bottom: 6mm; width: 112mm; height: auto; opacity: .22;
-  -webkit-mask-image: radial-gradient(ellipse 58% 62% at 50% 55%, #000 55%, transparent 100%);
-          mask-image: radial-gradient(ellipse 58% 62% at 50% 55%, #000 55%, transparent 100%); }
+.dos-fresque { position: absolute; left: 21mm; top: 50%; width: 112mm; height: auto; transform: translateY(-50%); opacity: .5; }
 .dos-adresse { position: absolute; left: 13mm; top: 70mm; margin: 0; transform-origin: 0 0; transform: rotate(-90deg) translate(-50%, -100%); white-space: nowrap; text-align: center; font: 400 8.5pt/1.4 "Alegreya Sans", sans-serif; color: var(--doux); }
 .dos-adresse strong { display: block; font: 400 11pt/1.3 "Gloock", Georgia, serif; color: var(--vert); }
 
@@ -63,7 +61,7 @@ def corps(src):
   <section class="feuille" aria-label="Extérieur du livret : dos et couverture">
     <div class="planche">
       <div class="volet">
-        <img class="dos-rhune" src="{src('rhune')}" alt="" width="1600" height="664">
+        <img class="dos-fresque" src="{src('fresque')}" alt="La fresque des musiciens et danseurs basques de la salle du domaine" width="1524" height="528">
         <p class="dos-adresse"><strong>Marine et Pierre</strong>[Adresse des mariés] · [Code postal Ville]</p>
       </div>
       <div class="volet">
@@ -141,7 +139,7 @@ dc = f'''<!doctype html>
 </helmet>
 <div class="fp-page">
   <h1 class="fp-titre">Faire-part</h1>
-  <p class="fp-intro">Livret carré de 14 × 14 cm plié en deux, à taille réelle, et un carton d’invitation de 13 × 9 cm glissé à l’intérieur. Les crochets sont à remplacer par les noms et adresses. Le pointillé marque le pli.</p>
+  <p class="fp-intro">Livret carré de 14 × 14 cm plié en deux, à taille réelle, et un carton d’invitation de 13 × 9 cm glissé à l’intérieur. Au dos, la fresque de la salle de bal en filigrane. Les crochets sont à remplacer par les noms et adresses. Le pointillé marque le pli.</p>
 {corps(lambda k: '/_blob/' + IMAGES[k][0])}
 </div>
 </x-dc>
